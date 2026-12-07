@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Qué pedir cuando comés afuera</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directo, de coach, sin culpa. IDEA: una carta de bolsillo que sacás en el mostrador.
+   PICTURE: la grilla de lugares y, al tocar uno, su "carta" con 3 niveles. COLOUR/TYPE: negro, crema, amarillo yema; Barlow Condensed + Poppins.
+   LAYOUT: columna única mobile-first, grilla de 2, detalle a pantalla completa. */
+:root{color-scheme:dark;--bg:#000;--ink:#F2EFE8;--mut:#A8A49B;--line:#2A2927;--card:#111110;--card2:#181715;--y:#EEB625}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.5 Poppins,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 40px}
+h1,h2,h3{font-family:"Barlow Condensed",Poppins,sans-serif;text-transform:uppercase;margin:0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--y);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand b{display:block;font-weight:600;font-size:13px;line-height:1.1}
+.brand span{display:block;font-size:8.5px;letter-spacing:.42em;color:var(--mut)}
+.back{background:none;border:0;color:var(--mut);font-size:14px;min-height:44px;padding:0 4px;cursor:pointer}
+.view{display:none}
+.view.on{display:block;animation:in .38s cubic-bezier(.2,.7,.2,1) both}
+.view.on.rev{animation-name:inRev}
+@keyframes in{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
+@keyframes inRev{from{opacity:0;transform:translateX(-26px)}to{opacity:1;transform:none}}
+.hero{margin-top:26px}
+.hero h1{font-weight:800;font-size:clamp(44px,13vw,62px);line-height:.95}
+.hero h1 em{font-style:normal;color:var(--y)}
+.hero p{margin:12px 0 0;color:#D6D2C9;font-size:15px}
+.grid{margin-top:22px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pl{position:relative;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 13px;min-height:96px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:8px;transition:border-color .2s,transform .15s}
+.pl:hover{border-color:#4a4843}
+.pl:active{transform:scale(.98)}
+.pl strong{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(19px,5.6vw,22px);line-height:1;text-transform:uppercase;padding-right:18px;overflow-wrap:anywhere;hyphens:auto}
+.pl small{color:var(--mut);font-size:12px;line-height:1.3}
+.pl .ar{position:absolute;top:12px;right:12px;width:16px;height:16px;stroke:var(--y);fill:none;stroke-width:2}
+.rule{margin-top:26px;border:1px solid var(--line);border-radius:18px;padding:18px}
+.rule h2{font-weight:800;font-size:26px;line-height:1}
+.rule p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
+.rule ol{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:r}
+.rule li{display:grid;grid-template-columns:30px 1fr;gap:10px;counter-increment:r;font-size:14px}
+.rule li::before{content:counter(r);font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:24px;line-height:1;color:var(--y)}
+.rule li b{font-weight:600}
+</style>
+<main class="wrap">
+  <div class="top">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 100 100" aria-hidden="true"><path d="M 6 50 H 31 M 69 50 H 94" stroke="#F2EFE8" stroke-width="4" fill="none"/><rect x="12" y="31" width="8" height="38" fill="#F2EFE8"/><rect x="22" y="37" width="5" height="26" fill="#F2EFE8"/><rect x="80" y="31" width="8" height="38" fill="#F2EFE8"/><rect x="73" y="37" width="5" height="26" fill="#F2EFE8"/><polyline points="31,50 39,50 44,35 51,65 56,42 60,50 69,50" stroke="#EEB625" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div><b>Juanma Solís</b><span>COACHING ONLINE</span></div>
+    </div>
+    <button class="back" id="back" type="button" hidden>← Lugares</button>
+  </div>
+
+  <section class="view on" id="home" aria-labelledby="h1">
+    <div class="hero">
+      <h1 id="h1">¿Dónde comés <em>hoy</em>?</h1>
+      <p>Elegí el lugar y te digo qué pedir, qué también va y cómo pedir lo tentador sin que se te vaya de las manos.</p>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="rule" id="regla">
+      <h2>¿No está tu lugar?</h2>
+      <p>Usá estas 3 preguntas con cualquier carta. Te llevan 10 segundos.</p>
+      <ol>
+        <li><span><b>¿Dónde está la proteína?</b> Que el plato tenga carne, pollo, pescado, huevo o queso, y que sea lo principal.</span></li>
+        <li><span><b>¿Cuál es la guarnición y la puedo cambiar?</b> Mitad ensalada o verduras. Si entrenaste ese día, la guarnición completa.</span></li>
+        <li><span><b>¿Qué le suma de más?</b> Fritura, salsas, queso extra, la panera y la bebida. Elegí uno, no todos.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="view" id="det" aria-live="polite"></section>
+</main>
+
+<style>
+.dh{margin-top:20px}
+.dh .k{font-size:12px;color:var(--y);font-weight:600}
+.dh h2{margin-top:4px;font-weight:800;font-size:clamp(40px,12vw,54px);line-height:.95}
+.dh p{margin:10px 0 0;color:#D6D2C9;font-size:14.5px}
+.lv{margin-top:14px;border-radius:18px;padding:16px 18px;border:1px solid var(--line);background:var(--card)}
+.lv.best{border-color:var(--y);background:#15120a}
+.lv .lab{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.06em;border-radius:999px;padding:2px 10px;border:1px solid #3a3833;color:var(--ink)}
+.lv.best .lab{background:var(--y);border-color:var(--y);color:#000}
+.lv h3{margin-top:8px;font-weight:700;font-size:25px;line-height:1.02}
+.lv p{margin:5px 0 0;font-size:14px;color:#D6D2C9;line-height:1.5}
+.lv .how{margin-top:10px;font-size:13.5px;line-height:1.5;background:var(--card2);border-radius:10px;padding:9px 12px}
+.lv .how b{color:var(--y);font-weight:600}
+.say{margin-top:18px}
+.say h3{font-weight:700;font-size:22px}
+.say .sub{margin:2px 0 0;color:var(--mut);font-size:12.5px}
+.chips{margin-top:10px;display:grid;gap:8px}
+.chip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;min-height:48px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font-size:14px;cursor:pointer}
+.chip span:last-child{flex:none;font-size:11.5px;color:var(--y);font-weight:600}
+.chip.static{cursor:default}
+.trap{margin-top:16px;display:grid;grid-template-columns:28px 1fr;gap:10px;font-size:14px;line-height:1.5;border-top:1px solid var(--line);padding-top:14px}
+.trap svg{width:24px;height:24px;stroke:var(--y);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.trap b{font-weight:600}
+.nav{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ghost{min-height:50px;border-radius:999px;border:1px solid #3a3833;background:none;font-weight:500;font-size:14px;cursor:pointer}
+.cta{margin-top:24px;border-radius:20px;background:var(--y);color:#000;padding:20px}
+.cta strong{display:block;font-family:"Barlow Condensed",sans-serif;font-weight:800;font-size:28px;line-height:1;text-transform:uppercase}
+.cta p{margin:8px 0 0;font-size:14px}
+.cta a{margin-top:14px;display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:999px;background:#000;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.safe{margin-top:16px;font-size:11px;color:#77736b;line-height:1.45;text-align:center}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;background:var(--ink);color:#000;font-size:13.5px;font-weight:600;border-radius:999px;padding:10px 18px;transition:all .25s;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// id, nombre, bajada, intro, [primera], [también], [tentador, cómo], {t:título frases, s:sub, f:[frases], copy:bool}, trampa
+const P=[
+ {id:'rotiseria',n:'Rotisería',d:'Pollo, milanesas, tartas',
+  i:'Tenés de todo y listo. La clave está en la guarnición.',
+  a:['Pollo al spiedo con ensalada','Un cuarto de pollo con ensalada mixta o verduras grilladas. Si querés aligerarlo, sacale la piel.'],
+  b:['Tarta de verdura + algo de proteína','La tarta sola queda corta de proteína: sumale pollo, un huevo duro o atún.'],
+  c:['Milanesa con papas fritas','Una milanesa, y cambiá las papas por ensalada o puré. Si no se puede cambiar, media porción de papas.'],
+  s:{t:'Cómo pedirlo',f:['Un cuarto de pollo con ensalada','La ensalada sin aderezo, lo pongo yo','Media porción de papas']},
+  x:'Las guarniciones: papas fritas, ensalada rusa y tortilla de papa suman más que la carne.'},
+ {id:'parrilla',n:'Parrilla',d:'Cortes, achuras, pollo',
+  i:'Proteína hay de sobra. Lo que se va de las manos es todo lo que viene alrededor.',
+  a:['Corte magro con ensalada','Lomo, nalga, colita de cuadril o pollo, con ensalada o verduras a la parrilla.'],
+  b:['Brochette o pollo deshuesado','Con verduras grilladas o una papa al plomo.'],
+  c:['Parrillada completa','Elegí 1 o 2 achuras o embutidos (chorizo, morcilla) y completá con un corte. Las papas, para compartir.'],
+  s:{t:'Cómo pedirlo',f:['El corte bien desgrasado','De guarnición, ensalada o verduras a la parrilla','El chimichurri aparte']},
+  x:'La panera y el chimichurri bien aceitoso mientras esperás la carne.'},
+ {id:'chivitos',n:'Chivitos y milanesas',d:'Al pan o al plato',
+  i:'Proteína tiene de sobra. La diferencia la hace lo que va al costado.',
+  a:['Milanesa al plato con ensalada','Mejor de pollo, y al horno si hay. Con ensalada mixta.'],
+  b:['Chivito al pan, sin papas','Lomo, jamón, queso, huevo, lechuga y tomate. Con eso ya es una comida completa.'],
+  c:['Chivito al plato completo','Rinde para 2: compartilo, o pedí que las papas y la ensalada rusa vengan como ensalada mixta.'],
+  s:{t:'Cómo pedirlo',f:['Con ensalada mixta en lugar de papas','Sin mayonesa extra','Sin ensalada rusa']},
+  x:'Las papas fritas y la ensalada rusa que vienen incluidas: casi nadie las pidió y todos las terminan.'},
+ {id:'ejecutivo',n:'Menú ejecutivo',d:'Mediodía de oficina',
+  i:'Está pensado para que salgas lleno. No hace falta comer todo lo que incluye.',
+  a:['Plato a la plancha, guarnición mixta','Pollo, carne o pescado a la plancha, mitad ensalada y mitad papa o arroz.'],
+  b:['Pasta con tuco o boloñesa','La carne de la salsa aporta la proteína. Porción normal, no la "abundante".'],
+  c:['Plato del día + postre + bebida','Elegí uno de los extras: el postre o la bebida azucarada. Para tomar, agua o versión cero.'],
+  s:{t:'Cómo pedirlo',f:['Guarnición mitad ensalada, mitad papas','Agua o gaseosa cero para tomar','Sin pan, gracias']},
+  x:'Pan, entrada y postre incluidos: que vengan en el precio no quiere decir que los tengas que comer.'},
+ {id:'bar',n:'Bar o café',d:'Desayuno, merienda, al paso',
+  i:'Lo que más fácil se pide acá es lo dulce. Buscá algo con proteína.',
+  a:['Tostado de jamón y queso + café con leche','Proteína, algo de carbohidrato y te sostiene varias horas.'],
+  b:['Ensalada completa o César','Con pollo o huevo, y el aderezo aparte.'],
+  c:['Medialunas con café','Dos y frená. Sumá proteína al lado: un café con leche grande o un yogur.'],
+  s:{t:'Cómo pedirlo',f:['El aderezo aparte','En pan de molde, sin manteca','Café con leche grande']},
+  x:'Lo dulce que viene con el café y los jugos "naturales" con azúcar.'},
+ {id:'hamburguesas',n:'Hamburguesas',d:'Local o delivery',
+  i:'Una hamburguesa puede ser una buena comida. El combo es lo que la cambia.',
+  a:['Hamburguesa simple con ensalada','Un medallón con lechuga y tomate, y ensalada al costado en vez de papas.'],
+  b:['Hamburguesa de pollo grillado','Con vegetales. Si viene con papas, media porción.'],
+  c:['Doble con cheddar, bacon y papas','Si es tu comida grande del día, la doble va: sacale el bacon o el cheddar extra y las papas, compartilas.'],
+  s:{t:'Cómo pedirlo',f:['Sin papas, con ensalada','Salsas aparte','Sin bacon']},
+  x:'Papas + bebida + salsas: el combo suele sumar tanto como la hamburguesa.'},
+ {id:'pizzeria',n:'Pizzería',d:'Porciones o entera',
+  i:'Pizza entra perfecto en tu semana. Lo que importa es cuántas porciones.',
+  a:['2 porciones + ensalada','Muzzarella o napolitana. Arrancá por la ensalada y después la pizza.'],
+  b:['Pizza con jamón y verduras','Jamón, morrones, rúcula: más proteína y más volumen en cada porción.'],
+  c:['Fugazzeta rellena o 4 quesos','2 porciones y frená. Pedí una ensalada para acompañar.'],
+  s:{t:'Cómo pedirlo',f:['Una ensalada para empezar','Masa fina, si tienen','Media de jamón y morrones']},
+  x:'Comer directo de la caja: arrancás con 2 y terminás con 5.'},
+ {id:'sushi',n:'Sushi',d:'Combinados y poke',
+  i:'Puede ser de lo más liviano o de lo más pesado. Depende de las piezas.',
+  a:['Combinado con más salmón y menos frito','Sashimi, niguiris y rolls sin queso crema ni fritura.'],
+  b:['Poke o bowl','Salmón, pollo o atún, con arroz y verduras. La salsa, aparte.'],
+  c:['Rolls tempura con queso crema','Que sean parte del combinado, no todo. Para mojar, salsa de soja, no teriyaki ni mayo picante.'],
+  s:{t:'Cómo pedirlo',f:['Sin queso crema','Salsas aparte','Más sashimi y niguiris']},
+  x:'Las piezas fritas (tempura, hot rolls) y los rolls con queso crema y salsas dulces.'},
+ {id:'wok',n:'Wok o china',d:'Salteados y arroces',
+  i:'Los salteados son una gran opción. Lo rebozado y las salsas dulces, menos.',
+  a:['Wok de pollo o carne con verduras','Pedí más verduras y menos fideos o arroz.'],
+  b:['Chop suey de pollo con arroz blanco','Proteína, verduras y una porción de arroz.'],
+  c:['Pollo agridulce o arrolladitos','Un arrolladito de entrada como gusto, y de principal algo salteado, no rebozado.'],
+  s:{t:'Cómo pedirlo',f:['Doble verdura','Con poco aceite','La salsa aparte']},
+  x:'Lo rebozado y las salsas dulces (agridulce, teriyaki).'},
+ {id:'empanadas',n:'Empanadas',d:'Al horno o fritas',
+  i:'Fáciles de contar, fáciles de pasarse.',
+  a:['2 de carne o pollo + ensalada','Al horno, y una ensalada al costado para completar.'],
+  b:['Jamón y queso o pollo, al horno','Las que tienen más proteína por empanada.'],
+  c:['4 o 5 fritas','Elegí 2 o 3 y completá con ensalada o algo de proteína.'],
+  s:{t:'Cómo pedirlo',f:['Al horno, no fritas','De carne, pollo o jamón y queso']},
+  x:'Las de verdura o choclo parecen más livianas, pero tienen poca proteína: mezclalas con las de carne o pollo.'},
+ {id:'app',n:'Delivery por app',d:'PedidosYa, Rappi',
+  i:'La app está hecha para que pidas de más. Decidí antes de abrirla.',
+  a:['Buscá estas palabras','"Grillé", "plancha", "bowl", "poke", "wok", "ensalada completa". Te filtran solos los platos con proteína y verdura.'],
+  b:['Un plato para 2 comidas','Si el plato es abundante, mitad hoy y la otra mitad mañana al mediodía.'],
+  c:['El antojo de noche','Decidí qué vas a pedir antes de abrir la app, y pedí antes de estar muerto de hambre.'],
+  s:{t:'Para el comentario del pedido',sub:'Tocá para copiar y pegalo en las aclaraciones.',f:['Sin papas, con ensalada por favor','Salsas y aderezos aparte, gracias','Sin pan, por favor'],copy:true},
+  x:'Los combos y los 2x1: pedís para "dejar para después" y terminás comiendo las dos.'},
+ {id:'super',n:'Súper',d:'Comida preparada',
+  i:'Sin cocinar, en 2 minutos tenés un almuerzo armado.',
+  a:['Pollo al spiedo + ensalada lista','Un cuarto de pollo y una ensalada en bolsa. Listo.'],
+  b:['Kit sin cocinar','Lata de atún al natural, pan, tomate y una fruta. O yogur, queso y fruta.'],
+  c:['Pastas, tartas o empanadas de la rotisería del súper','Elegí una y sumale una proteína o una ensalada del mismo súper.'],
+  s:{t:'Para el carrito',f:['Pollo al spiedo','Atún al natural','Huevos duros','Yogur','Ensalada lista','Fruta'],stat:true},
+  x:'Entrar con hambre y salir con lo que estaba en la punta de la góndola.'},
+ {id:'viandas',n:'Viandas',d:'Comida armada de la semana',
+  i:'Resuelven un montón, siempre que la porción te alcance.',
+  a:['Viandas con la proteína a la vista','Que se vea el pollo, la carne o el pescado. Si es todo arroz o pasta, sumale un yogur o un huevo.'],
+  b:['Viandas "fit" o de plan','Sirven, pero mirá la porción: si queda corta, a la tarde atacás lo que haya.'],
+  c:['La vianda de pasta o tarta','Sumale una proteína aparte: huevo duro, atún o yogur.'],
+  s:{t:'Antes de comprar',f:['¿Cuánta proteína trae?','¿Tiene verduras o solo guarnición?'],stat:true},
+  x:'Que te quede corta y después piques todo lo demás.'},
+ {id:'estacion',n:'Estación o kiosco',d:'En la ruta o al paso',
+  i:'Es donde más fácil se come cualquier cosa. Con 2 opciones fijas ya estás.',
+  a:['Sándwich de pollo o jamón y queso + agua','Proteína y te sostiene hasta la próxima comida.'],
+  b:['Yogur bebible + fruta o una barrita','Si es barrita, mirá que tenga proteína en la etiqueta.'],
+  c:['Alfajor, galletitas o pancho','Si va el antojo, uno solo, y para tomar agua, no gaseosa.'],
+  s:{t:'Para la mochila',f:['Una fruta','Un yogur','Un puñado de maní o frutos secos'],stat:true},
+  x:'Comprar con hambre. Si sabés que vas a estar en la calle, llevá algo encima.'}
+];
+const WA='https://wa.me/message/2Q52S7TE3VSGA1';
+const grid=document.getElementById('grid'), det=document.getElementById('det'), home=document.getElementById('home'), back=document.getElementById('back'), toast=document.getElementById('toast');
+const arrow='<svg class="ar" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>';
+grid.innerHTML=P.map(p=>`<button type="button" class="pl" data-id="${p.id}">${arrow}<strong>${p.n}</strong><small>${p.d}</small></button>`).join('');
+
+function lv(cls,lab,d,how){
+  return `<div class="lv ${cls}"><span class="lab">${lab}</span><h3>${d[0]}</h3>${how?`<div class="how"><b>Cómo:</b> ${d[1]}</div>`:`<p>${d[1]}</p>`}</div>`;
+}
+function render(p){
+  const k=P.indexOf(p), next=P[(k+1)%P.length];
+  const chips=p.s.f.map(f=>p.s.copy
+    ?`<button type="button" class="chip" data-copy="${f}"><span>“${f}”</span><span>Copiar</span></button>`
+    :`<div class="chip static"><span>${p.s.stat?f:'“'+f+'”'}</span><span></span></div>`).join('');
+  det.innerHTML=`<div class="dh"><div class="k">Qué pedir en</div><h2 id="dt">${p.n}</h2><p>${p.i}</p></div>
+  ${lv('best','Primera elección',p.a)}
+  ${lv('','También va',p.b)}
+  ${lv('','Si vas por esto, que sea así',p.c,true)}
+  <div class="say"><h3>${p.s.t}</h3>${p.s.sub?`<p class="sub">${p.s.sub}</p>`:''}<div class="chips">${chips}</div></div>
+  <div class="trap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></svg><span><b>La trampa:</b> ${p.x}</span></div>
+  <div class="nav"><button type="button" class="ghost" id="all">Ver todos los lugares</button><button type="button" class="ghost" data-id="${next.id}">Siguiente: ${next.n}</button></div>
+  <div class="cta"><strong>¿Comés afuera casi todos los días?</strong>
+    <p>Esto es una guía general. Si querés que armemos tu carta con los lugares y las apps que usás vos, escribime.</p>
+    <a href="${WA}" target="_blank" rel="noopener">Escribime por WhatsApp</a></div>
+  <p class="safe">Guía general con fines educativos. No reemplaza la consulta con un profesional de la salud.</p>`;
+}
+function go(id,dir){
+  const p=P.find(x=>x.id===id);
+  home.classList.remove('on','rev'); det.classList.remove('on','rev');
+  const el=p?det:home;
+  if(p) render(p);
+  if(dir<0) el.classList.add('rev');
+  void el.offsetWidth; el.classList.add('on');
+  back.hidden=!p;
+  window.scrollTo({top:0});
+  const f=p?document.getElementById('dt'):grid.querySelector(`[data-id="${last}"]`);
+  if(p){document.title=p.n+' · Qué pedir afuera'} else {document.title='Qué pedir cuando comés afuera'}
+  if(f){f.setAttribute('tabindex','-1'); f.focus({preventScroll:!p})}
+}
+let last='';
+function route(){const id=location.hash.slice(1); if(id && P.some(p=>p.id===id)){last=id; go(id,1)} else go('',-1)}
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-id]'); if(b){ if(location.hash.slice(1)===b.dataset.id) route(); else location.hash=b.dataset.id; return; }
+  if(e.target.closest('#all')||e.target.closest('#back')){ history.pushState(null,'',location.pathname+location.search); route(); return; }
+  const c=e.target.closest('[data-copy]');
+  if(c){
+    const t=c.dataset.copy;
+    const ok=()=>{toast.textContent='Copiado. Pegalo en las aclaraciones.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1800)};
+    try{navigator.clipboard.writeText(t).then(ok,()=>{toast.textContent='No se pudo copiar: mantené apretado el texto.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)})}
+    catch(err){toast.textContent='Mantené apretado el texto para copiarlo.';toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),2200)}
+  }
+});
+window.addEventListener('hashchange',route);
+window.addEventListener('popstate',route);
+route();
+}
+</script>
+</body>
+</html>
